@@ -123,10 +123,10 @@ p,li{font-size:clamp(1rem,.3vw + .92rem,1.08rem);line-height:1.72}
 /* Forge-inspired divider between Windows and Mac scripts */
 .divider{position:relative;isolation:isolate;height:3px;border:0;margin:44px 0;background:linear-gradient(90deg,transparent 0%,#79121d 12%,#ff2d3f 35%,#ff9b47 50%,#ff2d3f 65%,#79121d 88%,transparent 100%);border-radius:50%;box-shadow:0 0 12px rgba(255,45,63,.65),0 0 26px rgba(255,75,20,.28)}
 .divider::before{content:"";position:absolute;inset:-9px 0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,102,35,.42),rgba(255,45,63,.16) 42%,transparent 72%);filter:blur(5px);animation:forgeDividerGlow 3.4s ease-in-out infinite alternate}
-.divider::after{content:"";position:absolute;inset:-24px 0 -3px;pointer-events:none;background-image:radial-gradient(circle,#ffcf88 0 1px,transparent 2px),radial-gradient(circle,#ff633c 0 1.5px,transparent 2.5px),radial-gradient(circle,#ff9d55 0 1px,transparent 2px);background-size:113px 29px,157px 29px,191px 29px;background-position:0 23px,41px 29px,83px 19px;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);animation:forgeDividerEmbers 4.2s linear infinite}
+.divider .forge-ember{position:absolute;left:var(--x);top:0;width:var(--size);height:var(--size);border-radius:50%;background:#ffb56b;box-shadow:0 0 5px #ff542d;pointer-events:none;opacity:0;animation:forgeDividerEmbers var(--duration) linear var(--delay) infinite}
 @keyframes forgeDividerGlow{0%{opacity:.55;transform:scaleY(.7)}45%{opacity:1;transform:scaleY(1.2)}100%{opacity:.78;transform:scaleY(.9)}}
-@keyframes forgeDividerEmbers{0%{transform:translateY(4px);opacity:0}20%{opacity:.85}65%{opacity:.65}100%{transform:translateY(-13px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.divider::before{animation:none;opacity:.7}.divider::after{animation:none;opacity:0}}
+@keyframes forgeDividerEmbers{0%{transform:translate(0,0);opacity:0}20%{opacity:1}75%{opacity:.6}100%{transform:translate(9px,-35px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.divider::before{animation:none;opacity:.7}.divider .forge-ember{display:none}}
 .table-shell{width:100%;overflow:auto;border:1px solid var(--border);border-radius:18px;background:rgba(0,0,0,.16);box-shadow:0 20px 50px rgba(0,0,0,.2)}
 .downloads-table{width:100%;border-collapse:separate;border-spacing:0;margin:0;min-width:760px}
 .downloads-table th,.downloads-table td{padding:14px 16px;border:0;border-bottom:1px solid rgba(255,255,255,.055);font-size:.94rem;line-height:1.45;text-align:left}
