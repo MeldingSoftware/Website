@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Melding Toolbox | Melding Software</title>
+<meta name="description" content="Melding Toolbox is a Windows GUI for selecting, downloading, and running Melding Software scripts from GitHub."/>
+<meta name="keywords" content="Melding Toolbox, Windows script launcher, PowerShell, Windows utilities, Melding Software"/>
+<meta name="author" content="Kevin King"/>
+<link rel="canonical" href="https://meldingsoftware.com/windows/melding-toolbox.html"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css" rel="stylesheet"/>
+<link href="../favicon.ico" rel="icon" type="image/x-icon"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Melding Toolbox",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows",
+  "description": "A graphical launcher for selecting, downloading, and running Windows script packages from Melding Software.",
+  "author": {
+    "@type": "Person",
+    "name": "Kevin King",
+    "url": "https://meldingsoftware.com/#about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Melding Software",
+    "url": "https://meldingsoftware.com/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/MeldingSoftware/Scripts/raw/main/Windows/Melding%20Toolbox.zip"
+}
+</script>
+</head>
+
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div aria-hidden="true" class="ambient ambient-one"></div>
+<div aria-hidden="true" class="ambient ambient-two"></div>
+<div id="refreshContainer"></div>
+
+<nav class="site-nav" id="siteNav">
+  <a href="../index.html#home"><img alt="Melding Software Logo" class="logo" src="../images/homepage/MSLogo.png"/></a>
+  <button aria-controls="menuOverlay" aria-expanded="false" aria-label="Open navigation" class="hamburger" onclick="toggleMenu()" type="button"><span></span><span></span><span></span></button>
+  <div class="nav-links desktop-links">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#downloads">Downloads</a>
+<a href="../index.html#about">About</a>
+<a href="../index.html#donate">Donate</a>
+<a href="../index.html#contact">Contact</a>
+<a href="../legal.html">Legal</a>
+
+</div>
+  <div aria-hidden="true" class="menu-overlay" id="menuOverlay">
+    <button aria-label="Close navigation" class="close-button" onclick="toggleMenu()" type="button">×</button>
+    <div class="nav-links mobile-links">
+<a href="../index.html#home" onclick="toggleMenu()">Home</a>
+<a href="../index.html#downloads" onclick="toggleMenu()">Downloads</a>
+<a href="../index.html#about" onclick="toggleMenu()">About</a>
+<a href="../index.html#donate" onclick="toggleMenu()">Donate</a>
+<a href="../index.html#contact" onclick="toggleMenu()">Contact</a>
+<a href="../legal.html" onclick="toggleMenu()">Legal</a>
+
+</div>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <section class="tool-hero">
+    <p class="tool-kicker">Windows Combo Utility</p>
+    <h1 class="tool-title">Melding <span>Toolbox</span></h1>
+    <p class="tool-lead">Access Melding Software's Windows scripts from one graphical interface. Search for tools, select the scripts you want to run, and let the Toolbox download and launch them in sequence. No need to keep separate local copies of every script.</p>
+    <div class="tool-actions">
+      <a class="cta-button primary" href="https://github.com/MeldingSoftware/Scripts/raw/main/Windows/Melding%20Toolbox.zip">Download Melding Toolbox</a>
+      <a class="cta-button secondary" href="https://github.com/MeldingSoftware/Scripts/tree/main/Windows" target="_blank" rel="noopener">GitHub Repository</a>
+      <a class="cta-button secondary" href="../index.html#downloads">All Downloads</a>
+    </div>
+    <div class="tool-meta">
+      <div class="meta-card"><div class="meta-label">Platform</div><div class="meta-value">Windows 10 / 11</div></div>
+      <div class="meta-card"><div class="meta-label">PowerShell</div><div class="meta-value">5.1</div></div>
+      <div class="meta-card"><div class="meta-label">Run Mode</div><div class="meta-value">Administrator</div></div>
+      <div class="meta-card"><div class="meta-label">Interface</div><div class="meta-value">Graphical Launcher</div></div>
+    </div>
+    <div class="tool-byline" aria-label="Page information">
+      <span>Developed &amp; documented by Kevin King</span>
+      <span>Release: current GitHub build</span>
+    </div>
+    <div class="warning-notice"><strong>Review selected scripts and save your work before running them.</strong> Internet access and administrator approval are required. Some utilities modify system settings, remove software, or restart Windows. Scripts retain their individual prompts and requirements.</div>
+  </section>
+
+  <section class="doc-section">
+    <p class="tool-kicker">Workflow</p>
+    <h2>How Melding Toolbox works</h2>
+    <div class="flow-grid">
+      <div class="flow-item"><span class="flow-number">01</span><span class="flow-name">Load Script List</span></div>
+      <div class="flow-item"><span class="flow-number">02</span><span class="flow-name">Select Windows Scripts</span></div>
+      <div class="flow-item"><span class="flow-number">03</span><span class="flow-name">Download &amp; Extract</span></div>
+      <div class="flow-item"><span class="flow-number">04</span><span class="flow-name">Run Scripts in Order</span></div>
+      <div class="flow-item"><span class="flow-number">05</span><span class="flow-name">Review Any Errors</span></div>
+      <div class="flow-item"><span class="flow-number">06</span><span class="flow-name">Clean Up Working Files</span></div>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <p class="tool-kicker">Features</p>
+    <h2>Your Windows utilities in one place</h2>
+    <div class="doc-grid">
+      <article class="feature-card"><h3>Automatic script discovery</h3><p>The Toolbox loads the Windows ZIP packages from GitHub at startup, excluding its own package. A built-in list is available if the GitHub catalog cannot be retrieved.</p></article>
+      <article class="feature-card"><h3>Search &amp; select</h3><p>Find utilities by name and use checkboxes to build a queue. Download only the packages you select.</p></article>
+      <article class="feature-card"><h3>Current downloads</h3><p>Fetch the selected packages from GitHub when you run them. Package hashes are checked when GitHub catalog metadata is available.</p></article>
+      <article class="feature-card"><h3>Sequential execution</h3><p>Selected packages are prepared before launch and run in alphabetical order. Interactive prompts remain available in individual scripts. Detached applications and restarts may interrupt or outlast the queue.</p></article>
+      <article class="feature-card"><h3>Fun Commands</h3><p>Browse <a href="fun-commands.html">Fun Commands</a> by folder-derived categories, choose individual commands, and keep the selection window open for additional runs until you close it.</p></article>
+      <article class="feature-card"><h3>Privilege handling</h3><p>The Toolbox runs as administrator. <a href="onedrive-backup.html">OneDrive Backup</a> is launched with a standard desktop user token when available; it is not intentionally run elevated.</p></article>
+      <article class="feature-card"><h3>Local working files</h3><p>Downloads and extracted packages are staged in a uniquely named folder beside the Toolbox script. The Toolbox attempts to delete that folder when the queue finishes.</p></article>
+      <article class="feature-card"><h3>Minimal interruptions</h3><p>The Toolbox uses its own status and progress indicators, hides its background console where supported, and displays a results dialog only when errors occur.</p></article>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <p class="tool-kicker">Compatibility</p>
+    <h2>Important execution details</h2>
+    <div class="doc-grid">
+      <article class="feature-card"><h3>Avoid overlapping tools</h3><p><a href="device-care.html">Device Care</a> already includes <a href="maintenance.html">Maintenance</a> and <a href="threat-inspection.html">Threat Inspection</a>. The Toolbox prevents those overlapping selections.</p></article>
+      <article class="feature-card"><h3>Restarting utilities</h3><p>A selected utility may restart the PC. Run restart-dependent tools separately or after other work; the Toolbox does not promise to resume its queue after a reboot.</p></article>
+      <article class="feature-card"><h3>Cleanup limits</h3><p>The Toolbox does not intentionally retain its staging directory after the queue completes. Individual scripts, browsers, Windows and other applications may still create reports, logs, caches or settings, and an interrupted run may leave files behind.</p></article>
+      <article class="feature-card"><h3>GitHub availability</h3><p>An internet connection is required to download packages. If the live catalog is unavailable, the status area notes that package hash verification is unavailable.</p></article>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <p class="tool-kicker">How To Run</p>
+    <h2>Launching Melding Toolbox</h2>
+    <ol class="steps">
+      <li>Download and extract <strong>Melding Toolbox.zip</strong> into a writable folder.</li>
+      <li>Double-click <strong>Run Me.bat</strong> and approve the administrator prompt.</li>
+      <li>Search for or check the Windows scripts you want to run.</li>
+      <li>Click <strong>Run selected scripts</strong> to download and execute the selection.</li>
+      <li>Complete each script's prompts. For Fun Commands, select commands and close its window when finished.</li>
+      <li>Review any errors displayed by the Toolbox.</li>
+    </ol>
+  </section>
+
+  <section class="doc-section">
+    <p class="tool-kicker">FAQ</p>
+    <h2>Frequently asked questions</h2>
+    <div class="doc-grid">
+      <article class="faq-card"><h3>Do I need to download each script separately?</h3><p>No. The Toolbox downloads the selected packages when needed.</p></article>
+      <article class="faq-card"><h3>Will new scripts appear automatically?</h3><p>Yes, when GitHub's live catalog is available and new Windows packages follow the supported ZIP and launcher structure. The fallback list may not include recent additions.</p></article>
+      <article class="faq-card"><h3>Can I use scripts independently?</h3><p>Yes. Individual utilities are still available from the Windows downloads table.</p></article>
+      <article class="faq-card"><h3>Does the Toolbox require installation?</h3><p>No separate installation is required. Extract the ZIP, keep its files together, and launch Run Me.bat.</p></article>
+      <article class="faq-card"><h3>Can I run multiple scripts at once?</h3><p>You can select multiple packages, but the Toolbox launches them sequentially rather than intentionally running all of them concurrently.</p></article>
+      <article class="faq-card"><h3>Does the Toolbox guarantee that every script has completed?</h3><p>No. Some launchers start independent processes, and their exit codes do not necessarily represent completion of the underlying tool.</p></article>
+    </div>
+  </section>
+
+  <div class="page-back"><a class="cta-button secondary" href="../index.html#downloads">← Back to Downloads</a></div>
+</main>
+
+<div class="copyright-notice site-footer">
+<p>© 2026 Melding Software. All rights reserved.</p>
+<p class="site-footer-links"><a href="../legal.html">Legal</a><span aria-hidden="true">·</span><a href="https://github.com/MeldingSoftware" rel="noopener" target="_blank">GitHub</a></p>
+</div>
+<button aria-label="Back to top" class="scroll-top" id="scrollTopButton" type="button">↑</button>
+<script defer src="../javascript.js"></script>
+
+  <div class="gallery-overlay" id="galleryOverlay">
+    <div class="gallery-controls">
+      <button id="prevImage" type="button" aria-label="Previous screenshot">&lt;</button>
+      <img alt="Full screenshot" id="fullImage" src=""/>
+      <button id="nextImage" type="button" aria-label="Next screenshot">&gt;</button>
+    </div>
+    <button class="close-gallery" id="closeGallery" type="button" aria-label="Close screenshot">X</button>
+  </div>
+
+</body>
+</html>
