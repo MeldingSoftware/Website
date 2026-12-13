@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Recovery Assistant for Mac | Melding Software</title>
+<meta name="description" content="Inspect disks, unlock an APFS volume and copy accessible files from Terminal in macOS or macOS Recovery. Run from USB or download the standalone script."/>
+<meta name="keywords" content="Recovery Assistant, macOS, shell script, Mac utility, Melding Software"/>
+<meta name="author" content="Kevin King"/>
+<link rel="canonical" href="https://meldingsoftware.com/mac/recovery-assistant.html"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css" rel="stylesheet"/>
+<link href="../favicon.ico" rel="icon" type="image/x-icon"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Recovery Assistant",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"macOS",
+  "description":"Inspect disks, unlock an APFS volume and copy accessible files from Terminal in macOS or macOS Recovery. Run from USB or download the standalone script.",
+  "author":{"@type":"Person","name":"Kevin King","url":"https://meldingsoftware.com/#about"},
+  "publisher":{"@type":"Organization","name":"Melding Software","url":"https://meldingsoftware.com/"},
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div aria-hidden="true" class="ambient ambient-one"></div>
+<div aria-hidden="true" class="ambient ambient-two"></div>
+<div id="refreshContainer"></div>
+
+<nav class="site-nav" id="siteNav">
+  <a href="../index.html#home"><img alt="Melding Software Logo" class="logo" src="../images/homepage/MSLogo.png"/></a>
+  <button aria-controls="menuOverlay" aria-expanded="false" aria-label="Open navigation" class="hamburger" onclick="toggleMenu()" type="button"><span></span><span></span><span></span></button>
+  <div class="nav-links desktop-links">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#downloads">Downloads</a>
+<a href="../index.html#about">About</a>
+<a href="../index.html#donate">Donate</a>
+<a href="../index.html#contact">Contact</a>
+<a href="../legal.html">Legal</a>
+
+</div>
+  <div aria-hidden="true" class="menu-overlay" id="menuOverlay">
+    <button aria-label="Close navigation" class="close-button" onclick="toggleMenu()" type="button">×</button>
+    <div class="nav-links mobile-links">
+<a href="../index.html#home" onclick="toggleMenu()">Home</a>
+<a href="../index.html#downloads" onclick="toggleMenu()">Downloads</a>
+<a href="../index.html#about" onclick="toggleMenu()">About</a>
+<a href="../index.html#donate" onclick="toggleMenu()">Donate</a>
+<a href="../index.html#contact" onclick="toggleMenu()">Contact</a>
+<a href="../legal.html" onclick="toggleMenu()">Legal</a>
+
+</div>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <section class="tool-hero">
+    <p class="tool-kicker">Mac utilities · Preview</p>
+    <h1 class="tool-title">Recovery <span>Assistant</span></h1>
+    <p class="tool-lead">Inspect disks, unlock an APFS volume and copy accessible files from Terminal in macOS or macOS Recovery. Run from USB or download the standalone script.</p>
+    <p><strong>Copy important files before attempting repairs.</strong> The initial assessment makes no disk changes. It checks connectivity with a request to Apple Support.</p>
+    <div class="tool-actions">
+      <a class="cta-button primary" href="#recovery">Run in Recovery</a>
+      <a class="cta-button secondary" href="https://github.com/MeldingSoftware/Scripts/blob/main/Mac/Recovery_Assistant.sh" target="_blank" rel="noopener">View script on GitHub</a>
+    </div>
+    <div class="tool-meta"><div class="meta-card"><div class="meta-label">Platform</div><div class="meta-value">macOS</div></div>
+    
+<div class="meta-card"><div class="meta-label">Interface</div><div class="meta-value">Terminal</div></div>
+<div class="meta-card"><div class="meta-label">Access</div><div class="meta-value">Varies by task</div></div>
+<div class="meta-card"><div class="meta-label">Output</div><div class="meta-value">Text report</div></div>
+</div>
+    <div class="tool-byline" aria-label="Page information">
+      <span>Developed &amp; documented by Kevin King</span>
+      <span>Preview build</span>
+      <span>MIT License</span>
+    </div>
+
+    
+    
+  </section>
+
+<section class="doc-section" id="recovery">
+<p class="tool-kicker">Standalone launch</p><h2>Run in macOS Recovery</h2>
+<p>Open Utilities → Terminal in Recovery. Choose either method below. Data Transfer is built in. You do not need to install the full menu on the Mac you are servicing.</p>
+<div class="mac-install-panel"><h3>Offline USB</h3><p>On a working computer, save <a href="https://raw.githubusercontent.com/MeldingSoftware/Scripts/main/Mac/Recovery_Assistant.sh">Recovery_Assistant.sh</a> as plain text at the top of a USB drive. Use its actual volume name in place of Tools. Run <code>ls /Volumes</code> to check mounted names.</p>
+<div class="command-copy-row"><button class="copy-command-button" data-copy-target="usbLaunch" type="button">Copy</button><code class="terminal-command" id="usbLaunch">/bin/bash "/Volumes/Tools/Recovery_Assistant.sh"</code></div></div>
+<div class="mac-install-panel"><h3>Online</h3><p>Connect to the internet and <a href="https://github.com/MeldingSoftware/Scripts/blob/main/Mac/Recovery_Assistant.sh">review the script</a> first. This command downloads a temporary copy, runs it and removes it on exit. Use the USB method if curl or the connection is unavailable.</p>
+<div class="command-copy-row"><button class="copy-command-button" data-copy-target="onlineLaunch" type="button">Copy</button><code class="terminal-command" id="onlineLaunch">(f=$(mktemp /tmp/recovery.XXXXXXXX) || exit 1; trap 'rm -f "$f"' EXIT; curl -fsSL https://raw.githubusercontent.com/MeldingSoftware/Scripts/main/Mac/Recovery_Assistant.sh -o "$f" &amp;&amp; /bin/bash "$f")</code></div></div>
+</section>
+<section class="doc-section">
+  <p class="tool-kicker">First steps</p>
+  <h2>Recover files from a Mac that won’t start</h2>
+  <p>Read the assessment before selecting an action. The root volume may be Recovery itself. Check the names, roles and identifiers of both the source and the backup drive. Press R to refresh after a change.</p>
+  <div class="doc-grid">
+    <article class="feature-card"><h3>1. Find the data volume</h3><p>Use 2 for disk information or 10 for APFS roles, containers and snapshots. If the drive is missing or reports a failure, stop before repair and consider professional recovery.</p></article>
+    <article class="feature-card"><h3>2. Unlock or mount</h3><p>Use 4 for an encrypted APFS volume. Enter an authorized credential at the macOS prompt. The script requests a read-only mount after unlocking. Use 3 for an unlocked volume or to mount a writable destination.</p></article>
+    <article class="feature-card"><h3>3. Locate and copy a profile</h3><p>Use 8 to find accessible home folders. Choose 5 for <a href="data-transfer.html">Data Transfer</a>, select the source and a separate destination drive, then choose whether to verify new files. Review the copy report and check important files before proceeding.</p></article>
+    <article class="feature-card"><h3>4. Save the assessment</h3><p>Option 14 writes a fresh text snapshot to a writable mounted volume. The report contains disk identifiers, profile names and paths. It omits the Mac serial number and does not record passwords.</p></article>
+  </div>
+</section>
+<section class="doc-section">
+  <p class="tool-kicker">Diagnostics</p>
+  <h2>Additional tools and limits</h2>
+  <p>This preview depends on the commands available in your version of Recovery. It cannot bypass FileVault, recover deleted files or guarantee that a Mac will start.</p>
+  <div class="doc-grid">
+    <article class="feature-card"><h3>System and storage</h3><p>Use 1 for hardware details, 6 for available SMART status and 9 for the largest immediate items in a folder. Missing SMART information does not establish drive health.</p></article>
+    <article class="feature-card"><h3>Verification and repair</h3><p>Option 7 offers separate verification and repair actions. Repair requires an unmounted APFS or HFS volume, a matching UUID and a typed confirmation. For container and device checks, follow <a href="https://support.apple.com/guide/disk-utility/dskutl1040/mac">Apple’s First Aid guide</a>.</p></article>
+    <article class="feature-card"><h3>Startup and network</h3><p>Option 11 looks for system metadata and low space, with optional volume verification. Option 12 checks the default route and HTTPS access to Apple Support.</p></article>
+    <article class="feature-card"><h3>macOS compatibility</h3><p>Option 13 shows the hardware model and asks Software Update for available full installers. The catalog may be unavailable in Recovery and does not cover every historical release.</p></article>
+  </div>
+</section>
+<section class="doc-section">
+    <p class="tool-kicker">Installation</p>
+    <h2>Using regular macOS</h2>
+    <p>Already installed? Run <code>MeldingSoftware</code> in Terminal, select <strong>Update MeldingSoftware</strong>, then exit and reopen the menu. Select <strong>18) Recovery Assistant</strong>. For a first installation, use the command below.</p>
+    <div class="mac-install-panel">
+      <p class="mac-install-text">Copy and paste this command into Terminal to install the Melding Software Mac scripts.</p>
+      <p class="mac-install-text">After reopening Terminal, type MeldingSoftware anytime to load the list.</p>
+      <div class="command-copy-row">
+        <button class="copy-command-button" data-copy-target="macInstallCommand" type="button">Copy</button>
+        <code class="terminal-command" id="macInstallCommand">curl -fsSL https://raw.githubusercontent.com/MeldingSoftware/Scripts/main/Mac/install.sh | bash</code>
+      </div>
+    </div>
+    <p>This command downloads and runs an installer. <a href="https://github.com/MeldingSoftware/Scripts/blob/main/Mac/install.sh" target="_blank" rel="noopener">Review its source on GitHub</a> first. It installs scripts under <code>~/.MeldingSoftware</code>, creates a launcher in <code>~/.local/bin</code>, and may update your shell PATH.</p>
+  </section>
+<div class="page-back"><a class="cta-button secondary" href="../index.html#mac-scripts">← Back to Mac Scripts</a></div>
+</main>
+
+<div class="copyright-notice site-footer">
+<p>© 2026 Melding Software. All rights reserved.</p>
+<p class="site-footer-links"><a href="../legal.html">Legal</a><span aria-hidden="true">·</span><a href="https://github.com/MeldingSoftware" rel="noopener" target="_blank">GitHub</a></p>
+</div>
+<button aria-label="Back to top" class="scroll-top" id="scrollTopButton" type="button">↑</button>
+<script defer src="../javascript.js"></script>
+
+  <div class="gallery-overlay" id="galleryOverlay">
+    <div class="gallery-controls">
+      <button id="prevImage" type="button" aria-label="Previous screenshot">&lt;</button>
+      <img alt="Full screenshot" id="fullImage" src=""/>
+      <button id="nextImage" type="button" aria-label="Next screenshot">&gt;</button>
+    </div>
+    <button class="close-gallery" id="closeGallery" type="button" aria-label="Close screenshot">X</button>
+  </div>
+
+</body>
+</html>
