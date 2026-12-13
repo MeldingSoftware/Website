@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hardware Diagnostics for Mac | Melding Software</title>
+<meta name="description" content="Run Quick or Extended checks on your Mac’s CPU, GPU, memory, battery and storage. Review the results in a local HTML report."/>
+<meta name="keywords" content="Hardware Diagnostics, macOS, shell script, Mac utility, Melding Software"/>
+<meta name="author" content="Kevin King"/>
+<link rel="canonical" href="https://meldingsoftware.com/mac/hardware-diagnostics.html"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css" rel="stylesheet"/>
+<link href="../favicon.ico" rel="icon" type="image/x-icon"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Hardware Diagnostics",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"macOS",
+  "description":"Run Quick or Extended checks on your Mac’s CPU, GPU, memory, battery and storage. Review the results in a local HTML report.",
+  "author":{"@type":"Person","name":"Kevin King","url":"https://meldingsoftware.com/#about"},
+  "publisher":{"@type":"Organization","name":"Melding Software","url":"https://meldingsoftware.com/"},
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div aria-hidden="true" class="ambient ambient-one"></div>
+<div aria-hidden="true" class="ambient ambient-two"></div>
+<div id="refreshContainer"></div>
+
+<nav class="site-nav" id="siteNav">
+  <a href="../index.html#home"><img alt="Melding Software Logo" class="logo" src="../images/homepage/MSLogo.png"/></a>
+  <button aria-controls="menuOverlay" aria-expanded="false" aria-label="Open navigation" class="hamburger" onclick="toggleMenu()" type="button"><span></span><span></span><span></span></button>
+  <div class="nav-links desktop-links">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#downloads">Downloads</a>
+<a href="../index.html#about">About</a>
+<a href="../index.html#donate">Donate</a>
+<a href="../index.html#contact">Contact</a>
+<a href="../legal.html">Legal</a>
+
+</div>
+  <div aria-hidden="true" class="menu-overlay" id="menuOverlay">
+    <button aria-label="Close navigation" class="close-button" onclick="toggleMenu()" type="button">×</button>
+    <div class="nav-links mobile-links">
+<a href="../index.html#home" onclick="toggleMenu()">Home</a>
+<a href="../index.html#downloads" onclick="toggleMenu()">Downloads</a>
+<a href="../index.html#about" onclick="toggleMenu()">About</a>
+<a href="../index.html#donate" onclick="toggleMenu()">Donate</a>
+<a href="../index.html#contact" onclick="toggleMenu()">Contact</a>
+<a href="../legal.html" onclick="toggleMenu()">Legal</a>
+
+</div>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <section class="tool-hero">
+    <p class="tool-kicker">Mac diagnostics · Preview</p>
+    <h1 class="tool-title">Hardware <span>Diagnostics</span></h1>
+    <p class="tool-lead">Run Quick or Extended checks on your Mac’s CPU, GPU, memory, battery and storage. Review the results in a local HTML report.</p>
+    <div class="tool-actions">
+      <a class="cta-button primary" href="../index.html#mac-scripts">Mac Scripts</a>
+      <a class="cta-button secondary" href="https://github.com/MeldingSoftware/Scripts/blob/main/Mac/Hardware_Diagnostics.sh" target="_blank" rel="noopener">View script on GitHub</a>
+    </div>
+    <div class="tool-meta"><div class="meta-card"><div class="meta-label">Platform</div><div class="meta-value">macOS</div></div>
+    
+<div class="meta-card"><div class="meta-label">Network upload</div><div class="meta-value">None</div></div>
+<div class="meta-card"><div class="meta-label">Report</div><div class="meta-value">HTML</div></div>
+<div class="meta-card"><div class="meta-label">Location</div><div class="meta-value">Desktop</div></div>
+</div>
+    <div class="tool-byline" aria-label="Page information">
+      <span>Developed &amp; documented by Kevin King</span>
+      <span>Preview build</span>
+      <span>MIT License</span>
+    </div>
+
+    
+    
+  </section>
+
+<section class="doc-section">
+    <p class="tool-kicker">Installation</p>
+    <h2>Install or update the Mac scripts</h2>
+    <p>Already installed? Run <code>MeldingSoftware</code> in Terminal, select <strong>Update MeldingSoftware</strong>, then exit and reopen the menu. For a first installation, use the command below.</p>
+    <div class="mac-install-panel">
+      <p class="mac-install-text">Copy and paste this command into Terminal to install the Melding Software Mac scripts.</p>
+      <p class="mac-install-text">After reopening Terminal, type MeldingSoftware anytime to load the list.</p>
+      <div class="command-copy-row">
+        <button class="copy-command-button" data-copy-target="macInstallCommand" type="button">Copy</button>
+        <code class="terminal-command" id="macInstallCommand">curl -fsSL https://raw.githubusercontent.com/MeldingSoftware/Scripts/main/Mac/install.sh | bash</code>
+      </div>
+    </div>
+    <p>This command downloads and runs an installer. <a href="https://github.com/MeldingSoftware/Scripts/blob/main/Mac/install.sh" target="_blank" rel="noopener">Review its source on GitHub</a> first. It installs scripts under <code>~/.MeldingSoftware</code>, creates a launcher in <code>~/.local/bin</code>, and may update your shell PATH.</p>
+  </section>
+<section class="doc-section">
+  <p class="tool-kicker">Getting started</p>
+  <h2>Choose a test</h2>
+  <p>Save your work and connect your Mac to power. In Terminal, run <code>MeldingSoftware</code> and select <strong>13) Hardware Diagnostics</strong>. Press 1 or 2 to start. Press Control+C to cancel. Times are estimates.</p>
+  <div class="doc-grid">
+    <article class="feature-card"><h3>1 · Quick · 2–4 minutes</h3><p>Start here for a first check. The CPU runs for 45 seconds and the GPU for 30 seconds. One set of memory patterns checks a 64 MiB sample.</p></article>
+    <article class="feature-card"><h3>2 · Extended · 12–30+ minutes</h3><p>The CPU runs for 7 minutes and the GPU for 4 minutes. Four sets of patterns check a 256 MiB sample. The script also asks diskutil to verify the data volume or startup volume. Verification can take longer on large volumes.</p></article>
+  </div>
+</section>
+<section class="doc-section">
+  <p class="tool-kicker">Coverage</p>
+  <h2>What the script checks</h2>
+  <p>This preview still needs testing on physical Macs. Both modes use the same checks below.</p>
+  <div class="doc-grid">
+    <article class="feature-card"><h3>Processor and memory</h3><p>CPU workers repeatedly calculate a known SHA-256 digest. The memory check writes and reads patterns in a sample of RAM. It cannot rule out faults elsewhere in memory.</p></article>
+    <article class="feature-card"><h3>Graphics</h3><p>The Metal test compares a sample of GPU calculations with CPU results. It requires a Metal device and Swift compiler. Without those tools, the report marks the GPU check incomplete.</p></article>
+    <article class="feature-card"><h3>Battery and storage</h3><p>On MacBooks, the report includes battery condition, cycle count and maximum capacity when available. It also lists free space and the SMART status macOS exposes for the selected volume.</p></article>
+    <article class="feature-card"><h3>Thermal pressure</h3><p>During load tests the script samples the macOS thermal state. It stops the workload if the state becomes serious or critical or the reading is unavailable. The report does not show temperatures in degrees.</p></article>
+  </div>
+</section>
+<section class="doc-section">
+  <p class="tool-kicker">Results</p>
+  <h2>Read the report</h2>
+  <p>When testing finishes, the script opens an HTML report. Look for <code>Hardware-Diagnostics-</code> followed by the date and time on your Desktop, or in your home folder if the Desktop is unavailable.</p>
+  <div class="doc-grid">
+    <article class="feature-card"><h3>Pass or Fail</h3><p>A pass applies only to the check shown. If a check fails, save the report and investigate further with Apple Diagnostics before replacing hardware.</p></article>
+    <article class="feature-card"><h3>Incomplete, NA and Info</h3><p>Incomplete means the script could not finish or confirm a check. NA means the check does not apply, such as a battery on a desktop Mac. Info provides context such as free space.</p></article>
+  </div>
+</section>
+<div class="page-back"><a class="cta-button secondary" href="../index.html#mac-scripts">← Back to Mac Scripts</a></div>
+</main>
+
+<div class="copyright-notice site-footer">
+<p>© 2026 Melding Software. All rights reserved.</p>
+<p class="site-footer-links"><a href="../legal.html">Legal</a><span aria-hidden="true">·</span><a href="https://github.com/MeldingSoftware" rel="noopener" target="_blank">GitHub</a></p>
+</div>
+<button aria-label="Back to top" class="scroll-top" id="scrollTopButton" type="button">↑</button>
+<script defer src="../javascript.js"></script>
+
+  <div class="gallery-overlay" id="galleryOverlay">
+    <div class="gallery-controls">
+      <button id="prevImage" type="button" aria-label="Previous screenshot">&lt;</button>
+      <img alt="Full screenshot" id="fullImage" src=""/>
+      <button id="nextImage" type="button" aria-label="Next screenshot">&gt;</button>
+    </div>
+    <button class="close-gallery" id="closeGallery" type="button" aria-label="Close screenshot">X</button>
+  </div>
+
+</body>
+</html>
