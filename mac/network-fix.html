@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Network Fix for Mac | Melding Software</title>
+<meta name="description" content="Check Wi-Fi, wired connections and DNS on your Mac. Choose a repair, then compare the connection before and after."/>
+<meta name="keywords" content="Network Fix, macOS, shell script, Mac utility, Melding Software"/>
+<meta name="author" content="Kevin King"/>
+<link rel="canonical" href="https://meldingsoftware.com/mac/network-fix.html"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../styles.css" rel="stylesheet"/>
+<link href="../favicon.ico" rel="icon" type="image/x-icon"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Network Fix",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"macOS",
+  "description":"Check Wi-Fi, wired connections and DNS on your Mac. Choose a repair, then compare the connection before and after.",
+  "author":{"@type":"Person","name":"Kevin King","url":"https://meldingsoftware.com/#about"},
+  "publisher":{"@type":"Organization","name":"Melding Software","url":"https://meldingsoftware.com/"},
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div aria-hidden="true" class="ambient ambient-one"></div>
+<div aria-hidden="true" class="ambient ambient-two"></div>
+<div id="refreshContainer"></div>
+
+<nav class="site-nav" id="siteNav">
+  <a href="../index.html#home"><img alt="Melding Software Logo" class="logo" src="../images/homepage/MSLogo.png"/></a>
+  <button aria-controls="menuOverlay" aria-expanded="false" aria-label="Open navigation" class="hamburger" onclick="toggleMenu()" type="button"><span></span><span></span><span></span></button>
+  <div class="nav-links desktop-links">
+<a href="../index.html#home">Home</a>
+<a href="../index.html#downloads">Downloads</a>
+<a href="../index.html#about">About</a>
+<a href="../index.html#donate">Donate</a>
+<a href="../index.html#contact">Contact</a>
+<a href="../legal.html">Legal</a>
+
+</div>
+  <div aria-hidden="true" class="menu-overlay" id="menuOverlay">
+    <button aria-label="Close navigation" class="close-button" onclick="toggleMenu()" type="button">×</button>
+    <div class="nav-links mobile-links">
+<a href="../index.html#home" onclick="toggleMenu()">Home</a>
+<a href="../index.html#downloads" onclick="toggleMenu()">Downloads</a>
+<a href="../index.html#about" onclick="toggleMenu()">About</a>
+<a href="../index.html#donate" onclick="toggleMenu()">Donate</a>
+<a href="../index.html#contact" onclick="toggleMenu()">Contact</a>
+<a href="../legal.html" onclick="toggleMenu()">Legal</a>
+
+</div>
+  </div>
+</nav>
+
+<main class="tool-page">
+  <section class="tool-hero">
+    <p class="tool-kicker">Mac repair · Preview</p>
+    <h1 class="tool-title">Network <span>Fix</span></h1>
+    <p class="tool-lead">Check Wi-Fi, wired connections and DNS on your Mac. Choose a repair, then compare the connection before and after.</p>
+    <div class="tool-actions">
+      <a class="cta-button primary" href="../index.html#mac-scripts">Mac Scripts</a>
+      <a class="cta-button secondary" href="https://github.com/MeldingSoftware/Scripts/blob/main/Mac/Network_Fix.sh" target="_blank" rel="noopener">View script on GitHub</a>
+    </div>
+    <div class="tool-meta"><div class="meta-card"><div class="meta-label">Platform</div><div class="meta-value">macOS</div></div>
+    
+<div class="meta-card"><div class="meta-label">Interface</div><div class="meta-value">Terminal</div></div>
+<div class="meta-card"><div class="meta-label">Access</div><div class="meta-value">Admin for repairs</div></div>
+<div class="meta-card"><div class="meta-label">HTML report</div><div class="meta-value">Optional</div></div>
+</div>
+    <div class="tool-byline" aria-label="Page information">
+      <span>Developed &amp; documented by Kevin King</span>
+      <span>Preview build</span>
+      <span>MIT License</span>
+    </div>
+
+    
+    
+  </section>
+
+<section class="doc-section">
+    <p class="tool-kicker">Installation</p>
+    <h2>Install or update the Mac scripts</h2>
+    <p>Already installed? Run <code>MeldingSoftware</code> in Terminal, select <strong>Update MeldingSoftware</strong>, then exit and reopen the menu. For a first installation, use the command below.</p>
+    <div class="mac-install-panel">
+      <p class="mac-install-text">Copy and paste this command into Terminal to install the Melding Software Mac scripts.</p>
+      <p class="mac-install-text">After reopening Terminal, type MeldingSoftware anytime to load the list.</p>
+      <div class="command-copy-row">
+        <button class="copy-command-button" data-copy-target="macInstallCommand" type="button">Copy</button>
+        <code class="terminal-command" id="macInstallCommand">curl -fsSL https://raw.githubusercontent.com/MeldingSoftware/Scripts/main/Mac/install.sh | bash</code>
+      </div>
+    </div>
+    <p>This command downloads and runs an installer. <a href="https://github.com/MeldingSoftware/Scripts/blob/main/Mac/install.sh" target="_blank" rel="noopener">Review its source on GitHub</a> first. It installs scripts under <code>~/.MeldingSoftware</code>, creates a launcher in <code>~/.local/bin</code>, and may update your shell PATH.</p>
+  </section>
+<section class="doc-section">
+  <p class="tool-kicker">Diagnostics</p>
+  <h2>Start with a connection check</h2>
+  <p>Choose <strong>20 · Network Fix</strong> in the updated menu. The first check runs without administrator access and leaves your settings alone.</p>
+  <div class="doc-grid">
+    <article class="feature-card"><h3>Wi-Fi and Ethernet</h3><p>See whether Wi-Fi is on, which links are active and whether an interface has a self-assigned IPv4 address.</p></article>
+    <article class="feature-card"><h3>Routes and DNS</h3><p>Check for IPv4 and IPv6 default routes, configured DNS servers and a possible hostname lookup failure.</p></article>
+    <article class="feature-card"><h3>Internet access</h3><p>The script contacts www.apple.com over HTTPS and captive.apple.com over HTTP. An unexpected page can mean the network requires a sign-in. A proxy or blocked site can affect these results.</p></article>
+  </div>
+</section>
+<section class="doc-section">
+  <p class="tool-kicker">Repairs</p>
+  <h2>Choose one repair at a time</h2>
+  <p>Each repair asks for confirmation and administrator access, then runs the checks again. Press <strong>Y</strong> to proceed or <strong>N</strong> to cancel. Pause transfers and calls before refreshing a connection.</p>
+  <div class="doc-grid">
+    <article class="feature-card"><h3>1 · Clear DNS caches</h3><p>Try this if websites fail to load by name. Your configured DNS servers stay in place.</p></article>
+    <article class="feature-card"><h3>2 · Refresh an interface</h3><p>Select the numbered connection and press Return. Network Fix asks macOS to reevaluate that interface without replacing a static IP address.</p></article>
+    <article class="feature-card"><h3>3 · Turn on or restart Wi-Fi</h3><p>If Wi-Fi is off, the script turns it on. Otherwise it switches Wi-Fi off and back on, briefly disconnecting the Mac. Saved networks are preserved.</p></article>
+  </div>
+</section>
+<section class="doc-section">
+  <p class="tool-kicker">Results</p>
+  <h2>Compare the first and latest checks</h2>
+  <p>Use a local Terminal session for interface and Wi-Fi changes. Network Fix blocks those options when it detects SSH.</p>
+  <div class="doc-grid">
+    <article class="feature-card"><h3>R · Recheck</h3><p>Allow time for the Mac to reconnect, then press R to test again.</p></article>
+    <article class="feature-card"><h3>S · Save a report</h3><p>Open an HTML report with the initial results, repair history and latest results. It saves to the Desktop or your home folder if the Desktop is unavailable.</p></article>
+    <article class="feature-card"><h3>0 · Exit</h3><p>Close Network Fix and return to the launcher. Reports are saved only when you request them.</p></article>
+  </div>
+</section>
+<div class="page-back"><a class="cta-button secondary" href="../index.html#mac-scripts">← Back to Mac Scripts</a></div>
+</main>
+
+<div class="copyright-notice site-footer">
+<p>© 2026 Melding Software. All rights reserved.</p>
+<p class="site-footer-links"><a href="../legal.html">Legal</a><span aria-hidden="true">·</span><a href="https://github.com/MeldingSoftware" rel="noopener" target="_blank">GitHub</a></p>
+</div>
+<button aria-label="Back to top" class="scroll-top" id="scrollTopButton" type="button">↑</button>
+<script defer src="../javascript.js"></script>
+
+  <div class="gallery-overlay" id="galleryOverlay">
+    <div class="gallery-controls">
+      <button id="prevImage" type="button" aria-label="Previous screenshot">&lt;</button>
+      <img alt="Full screenshot" id="fullImage" src=""/>
+      <button id="nextImage" type="button" aria-label="Next screenshot">&gt;</button>
+    </div>
+    <button class="close-gallery" id="closeGallery" type="button" aria-label="Close screenshot">X</button>
+  </div>
+
+</body>
+</html>
