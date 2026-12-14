@@ -6,8 +6,8 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Melding Toolbox | Melding Software</title>
-<meta name="description" content="Melding Toolbox is a Windows GUI for selecting, downloading, and running Melding Software scripts from GitHub."/>
-<meta name="keywords" content="Melding Toolbox, Windows script launcher, PowerShell, Windows utilities, Melding Software"/>
+<meta name="description" content="Melding Toolbox is an all-in-one Windows technician workspace with a live system dashboard, GitHub script launcher, diagnostics, repair tools and an integrated PowerShell and Command Prompt terminal."/>
+<meta name="keywords" content="Melding Toolbox, Windows technician workspace, system overview, PowerShell terminal, Windows diagnostics, Windows repair, Melding Software"/>
 <meta name="author" content="Kevin King"/>
 <link rel="canonical" href="https://meldingsoftware.com/windows/melding-toolbox.html"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -23,7 +23,7 @@
   "name": "Melding Toolbox",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows",
-  "description": "A graphical launcher for selecting, downloading, and running Windows script packages from Melding Software.",
+  "description": "A graphical Windows technician workspace with a live system dashboard, script downloads, diagnostic tools, repair presets and an integrated command terminal.",
   "author": {
     "@type": "Person",
     "name": "Kevin King",
@@ -80,7 +80,7 @@
   <section class="tool-hero">
     <p class="tool-kicker">Windows Combo Utility</p>
     <h1 class="tool-title">Melding <span>Toolbox</span></h1>
-    <p class="tool-lead">Access Melding Software's Windows scripts from one graphical interface. Search for tools, select the scripts you want to run, and let the Toolbox download and launch them in sequence. No need to keep separate local copies of every script.</p>
+    <p class="tool-lead">A unified Windows technician workspace for monitoring system information, downloading the latest Melding Software scripts, running repair and diagnostic tools, and entering PowerShell or Command Prompt commands. The dark WPF interface organizes tools into dedicated sections with a global search and an integrated Terminal.</p>
     <div class="tool-actions">
       <a class="cta-button primary" href="https://github.com/MeldingSoftware/Scripts/raw/main/Windows/Melding%20Toolbox.zip">Download Melding Toolbox</a>
       <a class="cta-button secondary" href="https://github.com/MeldingSoftware/Scripts/tree/main/Windows" target="_blank" rel="noopener">GitHub Repository</a>
@@ -90,40 +90,48 @@
       <div class="meta-card"><div class="meta-label">Platform</div><div class="meta-value">Windows 10 / 11</div></div>
       <div class="meta-card"><div class="meta-label">PowerShell</div><div class="meta-value">5.1</div></div>
       <div class="meta-card"><div class="meta-label">Run Mode</div><div class="meta-value">Administrator</div></div>
-      <div class="meta-card"><div class="meta-label">Interface</div><div class="meta-value">Graphical Launcher</div></div>
+      <div class="meta-card"><div class="meta-label">Interface</div><div class="meta-value">WPF Technician Workspace</div></div>
     </div>
     <div class="tool-byline" aria-label="Page information">
       <span>Developed &amp; documented by Kevin King</span>
       <span>Release: current GitHub build</span>
     </div>
-    <div class="warning-notice"><strong>Review selected scripts and save your work before running them.</strong> Internet access and administrator approval are required. Some utilities modify system settings, remove software, or restart Windows. Scripts retain their individual prompts and requirements.</div>
+    <div class="warning-notice"><strong>Review commands and save your work before running repairs.</strong> Internet access and administrator approval are required. Some utilities modify system settings, remove software, or restart Windows. Terminal sessions run elevated, so review commands before execution. Scripts retain their individual prompts and requirements.</div>
   </section>
 
   <section class="doc-section">
-    <p class="tool-kicker">Workflow</p>
-    <h2>How Melding Toolbox works</h2>
-    <div class="flow-grid">
-      <div class="flow-item"><span class="flow-number">01</span><span class="flow-name">Load Script List</span></div>
-      <div class="flow-item"><span class="flow-number">02</span><span class="flow-name">Select Windows Scripts</span></div>
-      <div class="flow-item"><span class="flow-number">03</span><span class="flow-name">Download &amp; Extract</span></div>
-      <div class="flow-item"><span class="flow-number">04</span><span class="flow-name">Run Scripts in Order</span></div>
-      <div class="flow-item"><span class="flow-number">05</span><span class="flow-name">Review Any Errors</span></div>
-      <div class="flow-item"><span class="flow-number">06</span><span class="flow-name">Clean Up Working Files</span></div>
+    <p class="tool-kicker">Screenshot</p>
+    <h2>Tool preview</h2>
+    <figure class="tool-screenshot"><img src="../images/windows/melding_toolbox.png" alt="Melding Toolbox Scripts workspace on Windows" width="1600" height="900" loading="lazy" decoding="async" data-gallery="tool-screenshot" onerror="this.closest('section').hidden=true;"/><figcaption>Melding Toolbox running on Windows, showing categorized script cards and the persistent workspace navigation.</figcaption></figure>
+  </section>
+
+  <section class="doc-section">
+    <p class="tool-kicker">Workspace</p>
+    <h2>Your Windows utilities in one place</h2>
+    <div class="doc-grid">
+      <article class="feature-card"><h3>Overview</h3><p>A read-only dashboard with live CPU, memory, GPU, disk and network activity, Windows and hardware information, security status, physical drive health, network adapters, system alerts and recent system errors. Responsive cards make use of the available screen space.</p></article>
+      <article class="feature-card"><h3>Scripts</h3><p>Browse categorized Windows utilities and click a script to download and run the latest GitHub package. A built-in fallback catalog is available when the live catalog cannot be retrieved. Git blob hashes are checked when available.</p></article>
+      <article class="feature-card"><h3>Repair &amp; Optimize</h3><p>Access Windows troubleshooting and maintenance commands from one workspace, with output for routine integrated operations.</p></article>
+      <article class="feature-card"><h3>Networking</h3><p>Access network troubleshooting and configuration utilities without searching through separate Windows menus.</p></article>
+      <article class="feature-card"><h3>Windows Tools</h3><p>Open built-in Windows administrative tools and system utilities from the dedicated workspace.</p></article>
+      <article class="feature-card"><h3>Diagnostic Apps</h3><p>Browse the Melder diagnostic application catalog, check installed status and available updates where supported, and open applications or review WinGet package details. Installation and updates require user confirmation.</p></article>
+      <article class="feature-card"><h3>Quick Check</h3><p>Run read-only checks for storage, device errors, service configuration, restart flags, cached Windows Update availability, battery health and Defender. Export an optional session CSV report.</p></article>
+      <article class="feature-card"><h3>Repair Presets</h3><p>Run confirmed workflows for DISM/SFC, DNS, network stack, printing, Microsoft Store and Windows Update repairs. Save your work before making system changes.</p></article>
+      <article class="feature-card"><h3>Global search &amp; fullscreen</h3><p>Use Ctrl+K to find tools across the workspace. The Toolbox opens maximized and supports a borderless fullscreen mode using F11 or the sidebar control.</p></article>
+      <article class="feature-card"><h3>Fun Commands</h3><p>Browse <a href="fun-commands.html">Fun Commands</a> through categorized one-click cards. The command picker stays open for additional commands until you close it.</p></article>
+      <article class="feature-card"><h3>Privilege handling</h3><p>The Toolbox runs as administrator. <a href="onedrive-backup.html">OneDrive Backup</a> uses a limited token belonging to the interactive desktop user, or refuses to launch when that token is unavailable.</p></article>
+      <article class="feature-card"><h3>Background monitoring</h3><p>System readings refresh in the background while Overview is visible. Unsupported or unavailable readings are not guessed; hardware health and security indicators are informational rather than a complete diagnostic.</p></article>
     </div>
   </section>
 
   <section class="doc-section">
-    <p class="tool-kicker">Features</p>
-    <h2>Your Windows utilities in one place</h2>
+    <p class="tool-kicker">Terminal</p>
+    <h2>Integrated command workspace</h2>
     <div class="doc-grid">
-      <article class="feature-card"><h3>Automatic script discovery</h3><p>The Toolbox loads the Windows ZIP packages from GitHub at startup, excluding its own package. A built-in list is available if the GitHub catalog cannot be retrieved.</p></article>
-      <article class="feature-card"><h3>Search &amp; select</h3><p>Find utilities by name and use checkboxes to build a queue. Download only the packages you select.</p></article>
-      <article class="feature-card"><h3>Current downloads</h3><p>Fetch the selected packages from GitHub when you run them. Package hashes are checked when GitHub catalog metadata is available.</p></article>
-      <article class="feature-card"><h3>Sequential execution</h3><p>Selected packages are prepared before launch and run in alphabetical order. Interactive prompts remain available in individual scripts. Detached applications and restarts may interrupt or outlast the queue.</p></article>
-      <article class="feature-card"><h3>Fun Commands</h3><p>Browse <a href="fun-commands.html">Fun Commands</a> by folder-derived categories, choose individual commands, and keep the selection window open for additional runs until you close it.</p></article>
-      <article class="feature-card"><h3>Privilege handling</h3><p>The Toolbox runs as administrator. <a href="onedrive-backup.html">OneDrive Backup</a> is launched with a standard desktop user token when available; it is not intentionally run elevated.</p></article>
-      <article class="feature-card"><h3>Local working files</h3><p>Downloads and extracted packages are staged in a uniquely named folder beside the Toolbox script. The Toolbox attempts to delete that folder when the queue finishes.</p></article>
-      <article class="feature-card"><h3>Minimal interruptions</h3><p>The Toolbox uses its own status and progress indicators, hides its background console where supported, and displays a results dialog only when errors occur.</p></article>
+      <article class="feature-card"><h3>PowerShell &amp; Command Prompt</h3><p>Enter commands directly in separate persistent elevated shell sessions. Press Enter or Run to submit a command, and use the up and down arrow keys to recall command history.</p></article>
+      <article class="feature-card"><h3>Activity Log</h3><p>View streamed output and available exit codes for integrated Toolbox operations separately from the interactive shells.</p></article>
+      <article class="feature-card"><h3>Hide, Clear &amp; resize</h3><p>Hide the Terminal without ending its shell sessions, clear the selected output without erasing command history, or drag the top grip to adjust its height. Reset Session discards the selected shell's working state after confirmation.</p></article>
+      <article class="feature-card"><h3>Terminal compatibility</h3><p>The integrated Terminal uses redirected line input and output, not full console emulation. Use a standalone console for full-screen programs, raw keyboard input, Ctrl+C interruption, tab completion or interactive password prompts.</p></article>
     </div>
   </section>
 
@@ -131,10 +139,10 @@
     <p class="tool-kicker">Compatibility</p>
     <h2>Important execution details</h2>
     <div class="doc-grid">
-      <article class="feature-card"><h3>Avoid overlapping tools</h3><p><a href="main-threat.html">Main Threat</a> already includes <a href="maintenance.html">Maintenance</a> and <a href="threat-inspection.html">Threat Inspection</a>. The Toolbox prevents those overlapping selections.</p></article>
-      <article class="feature-card"><h3>Restarting utilities</h3><p>A selected utility may restart the PC. Run restart-dependent tools separately or after other work; the Toolbox does not promise to resume its queue after a reboot.</p></article>
-      <article class="feature-card"><h3>Cleanup limits</h3><p>The Toolbox does not intentionally retain its staging directory after the queue completes. Individual scripts, browsers, Windows and other applications may still create reports, logs, caches or settings, and an interrupted run may leave files behind.</p></article>
-      <article class="feature-card"><h3>GitHub availability</h3><p>An internet connection is required to download packages. If the live catalog is unavailable, the status area notes that package hash verification is unavailable.</p></article>
+      <article class="feature-card"><h3>System requirements</h3><p>Windows 10 or 11, Windows PowerShell 5.1, administrator access and a writable folder. Internet access is required for GitHub downloads and WinGet operations. Some Windows tools are edition-dependent; WinGet requires Microsoft App Installer.</p></article>
+      <article class="feature-card"><h3>Repair safety</h3><p>Some repairs disrupt networking, change settings or require a restart. Do not run disruptive network actions remotely. <a href="main-threat.html">Main Threat</a> already includes <a href="maintenance.html">Maintenance</a> and <a href="threat-inspection.html">Threat Inspection</a>.</p></article>
+      <article class="feature-card"><h3>Hardware readings</h3><p>Physical drive status is not a complete SMART diagnostic. GPU temperature readings currently support NVIDIA hardware when available. Battery information and other hardware readings depend on Windows and device support.</p></article>
+      <article class="feature-card"><h3>Local files &amp; privacy</h3><p>Temporary working folders are normally cleaned up after tools finish. Diagnostic icons are cached locally. Terminal transcripts are not automatically saved, and an optional session CSV can be exported. Avoid entering passwords or tokens into the integrated Terminal.</p></article>
     </div>
   </section>
 
@@ -144,10 +152,10 @@
     <ol class="steps">
       <li>Download and extract <strong>Melding Toolbox.zip</strong> into a writable folder.</li>
       <li>Double-click <strong>Run Me.bat</strong> and approve the administrator prompt.</li>
-      <li>Search for or check the Windows scripts you want to run.</li>
-      <li>Click <strong>Run selected scripts</strong> to download and execute the selection.</li>
-      <li>Complete each script's prompts. For Fun Commands, select commands and close its window when finished.</li>
-      <li>Review any errors displayed by the Toolbox.</li>
+      <li>Review the live Overview or choose a section from the left navigation panel.</li>
+      <li>Open <strong>Scripts</strong> and click a utility to download and run its latest package from GitHub.</li>
+      <li>Use <strong>Terminal</strong> to review activity or enter PowerShell and Command Prompt commands.</li>
+      <li>Follow individual utility prompts, review errors and save your work before running repairs.</li>
     </ol>
   </section>
 
@@ -155,12 +163,12 @@
     <p class="tool-kicker">FAQ</p>
     <h2>Frequently asked questions</h2>
     <div class="doc-grid">
-      <article class="faq-card"><h3>Do I need to download each script separately?</h3><p>No. The Toolbox downloads the selected packages when needed.</p></article>
-      <article class="faq-card"><h3>Will new scripts appear automatically?</h3><p>Yes, when GitHub's live catalog is available and new Windows packages follow the supported ZIP and launcher structure. The fallback list may not include recent additions.</p></article>
-      <article class="faq-card"><h3>Can I use scripts independently?</h3><p>Yes. Individual utilities are still available from the Windows downloads table.</p></article>
-      <article class="faq-card"><h3>Does the Toolbox require installation?</h3><p>No separate installation is required. Extract the ZIP, keep its files together, and launch Run Me.bat.</p></article>
-      <article class="faq-card"><h3>Can I run multiple scripts at once?</h3><p>You can select multiple packages, but the Toolbox launches them sequentially rather than intentionally running all of them concurrently.</p></article>
-      <article class="faq-card"><h3>Does the Toolbox guarantee that every script has completed?</h3><p>No. Some launchers start independent processes, and their exit codes do not necessarily represent completion of the underlying tool.</p></article>
+      <article class="faq-card"><h3>Do I need to download every script separately?</h3><p>No. The Toolbox downloads supported script packages when selected.</p></article>
+      <article class="faq-card"><h3>Will new scripts appear automatically?</h3><p>Yes, when GitHub's live catalog is available and packages follow the supported ZIP and launcher structure. The fallback list may not include recent additions.</p></article>
+      <article class="faq-card"><h3>Can I use scripts independently?</h3><p>Yes. Individual utilities remain available from the Windows downloads table.</p></article>
+      <article class="faq-card"><h3>Does the Toolbox require installation?</h3><p>No. Extract the ZIP, keep its three files together and launch Run Me.bat.</p></article>
+      <article class="faq-card"><h3>Does hiding Terminal stop a command?</h3><p>No. Hiding the panel preserves the running shell sessions and their output. Clear removes only the selected visible output.</p></article>
+      <article class="faq-card"><h3>Does Quick Check guarantee the computer is healthy?</h3><p>No. Quick Check provides read-only indicators for supported system information. Unknown readings mean the information is unavailable; further diagnostics may be necessary.</p></article>
     </div>
   </section>
 
