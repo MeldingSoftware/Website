@@ -28,6 +28,9 @@
 .contact-form .cta-button{cursor:pointer;justify-self:start;min-width:160px}
 .contact-form .contact-note{font-size:.85rem;color:var(--muted);margin:0;line-height:1.55}
 .contact-status{border:1px solid #427653;border-radius:12px;background:rgba(61,130,80,.12);padding:14px 16px;color:#c1ebcb !important}
+.contact-status--pending{border-color:rgba(255,255,255,.18);color:var(--muted) !important;background:rgba(255,255,255,.04)}
+.contact-status--error{border-color:rgba(255,70,70,.55);color:#ffb6bc !important;background:rgba(255,45,63,.08)}
+.contact-form .cta-button:disabled{opacity:.7;cursor:wait;transform:none}
 @media(max-width:760px){.contact-grid{grid-template-columns:1fr;gap:18px}.contact-form .cta-button{width:100%}}
 </style>
 </head>
@@ -54,6 +57,7 @@
 <form class="contact-form" action="https://formsubmit.co/009f702e15e0425ac439f846618b45e0" method="POST">
 <input type="hidden" name="_subject" value="Melding Software – Website Contact"/>
 <input type="hidden" name="_template" value="table"/>
+<input type="hidden" name="_url" value="https://meldingsoftware.com/contact.html"/>
 <input type="hidden" name="_next" value="https://meldingsoftware.com/contact.html?sent=1"/>
 <div hidden><label>Leave this field blank<input type="text" name="_honey" tabindex="-1" autocomplete="off"/></label></div>
 <label for="contactName">Name<input id="contactName" type="text" name="name" placeholder="Your name" autocomplete="name" required maxlength="120"/></label>
@@ -77,14 +81,65 @@
 </div>
 <button aria-label="Back to top" class="scroll-top" id="scrollTopButton" type="button">↑</button>
 <script>
-document.querySelector('.contact-form').addEventListener('submit', function () {
-  // Give each submission a distinct email subject so Gmail does not group unrelated inquiries.
+const contactForm = document.querySelector('.contact-form');
+const contactStatus = document.getElementById('contactStatus');
+const sendButton = contactForm.querySelector('button[type="submit"]');
+
+function showContactStatus(message, type) {
+  contactStatus.textContent = message;
+  contactStatus.className = 'contact-status' + (type ? ' contact-status--' + type : '');
+  contactStatus.hidden = false;
+}
+
+contactForm.addEventListener('submit', async function (event) {
   const subject = document.getElementById('contactSubject').value.trim().replace(/[\r\n\t]+/g, ' ') || 'Website Contact';
   const reference = Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase();
-  this.elements.namedItem('_subject').value = 'Melding Software – ' + subject + ' [' + reference + ']';
+  contactForm.elements.namedItem('_subject').value = 'Melding Software - ' + subject + ' [' + reference + ']';
+
+  if (!window.fetch || !window.AbortController) return;
+  event.preventDefault();
+  if (sendButton.disabled) return;
+
+  const data = Object.fromEntries(new FormData(contactForm));
+  delete data._next;
+  data._url = 'https://meldingsoftware.com/contact.html';
+  const endpoint = new URL(contactForm.action);
+  endpoint.pathname = '/ajax' + endpoint.pathname;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+  sendButton.disabled = true;
+  sendButton.textContent = 'Sending…';
+  contactForm.setAttribute('aria-busy', 'true');
+  showContactStatus('Sending your message…', 'pending');
+
+  try {
+    const response = await fetch(endpoint.href, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(data),
+      signal: controller.signal
+    });
+    const result = await response.json();
+    if (!response.ok || (result.success !== true && result.success !== 'true')) {
+      showContactStatus('Your message could not be confirmed. Please try again later or email meldingsoftware@gmail.com.', 'error');
+      return;
+    }
+    contactForm.reset();
+    showContactStatus('Thank you! Your message has been submitted.', '');
+  } catch (error) {
+    showContactStatus(error.name === 'AbortError'
+      ? 'The mail service took too long to respond. Delivery could not be confirmed. Please wait before retrying or use the email address on this page.'
+      : 'Unable to confirm your message. Please try again later or email meldingsoftware@gmail.com.', 'error');
+  } finally {
+    clearTimeout(timeout);
+    sendButton.disabled = false;
+    sendButton.textContent = 'Send Message';
+    contactForm.removeAttribute('aria-busy');
+  }
 });
+
 if (new URLSearchParams(location.search).get('sent') === '1') {
-  document.getElementById('contactStatus').hidden = false;
+  showContactStatus('Thank you! Your message has been submitted.', '');
 }
 </script>
 </body>
