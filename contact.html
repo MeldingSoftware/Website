@@ -77,6 +77,12 @@
 </div>
 <button aria-label="Back to top" class="scroll-top" id="scrollTopButton" type="button">↑</button>
 <script>
+document.querySelector('.contact-form').addEventListener('submit', function () {
+  // Give each submission a distinct email subject so Gmail does not group unrelated inquiries.
+  const subject = document.getElementById('contactSubject').value.trim().replace(/[\r\n\t]+/g, ' ') || 'Website Contact';
+  const reference = Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  this.elements.namedItem('_subject').value = 'Melding Software – ' + subject + ' [' + reference + ']';
+});
 if (new URLSearchParams(location.search).get('sent') === '1') {
   document.getElementById('contactStatus').hidden = false;
 }
