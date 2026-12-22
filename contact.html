@@ -79,6 +79,9 @@
 <script>
 if (new URLSearchParams(location.search).get('sent') === '1') {
   document.getElementById('contactStatus').hidden = false;
+  const cleanUrl = new URL(location.href);
+  cleanUrl.searchParams.delete('sent');
+  history.replaceState(history.state, '', cleanUrl.href);
 }
 </script>
 </body>
