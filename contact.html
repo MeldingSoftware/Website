@@ -56,7 +56,7 @@
 <input type="hidden" name="_template" value="table"/>
 <input type="hidden" name="_next" value="https://meldingsoftware.com/contact.html?sent=1"/>
 <div hidden><label>Leave this field blank<input type="text" name="_honey" tabindex="-1" autocomplete="off"/></label></div>
-<label for="contactName">Name<input id="contactName" type="text" name="name" placeholder="First and last name" autocomplete="name" required maxlength="120"/></label>
+<label for="contactName">Name<input id="contactName" type="text" name="name" placeholder="Your name" autocomplete="name" required maxlength="120"/></label>
 <label for="contactEmail">Email Address<input id="contactEmail" type="email" name="email" placeholder="you@example.com" autocomplete="email" required maxlength="254"/></label>
 <label for="contactSubject">Subject<input id="contactSubject" type="text" name="subject" placeholder="What is your message about?" required maxlength="160"/></label>
 <label for="contactMessage">Message<textarea id="contactMessage" name="message" placeholder="Enter your message here..." rows="7" required maxlength="5000"></textarea></label>
@@ -77,10 +77,6 @@
 </div>
 <button aria-label="Back to top" class="scroll-top" id="scrollTopButton" type="button">↑</button>
 <script>
-document.querySelector('.contact-form').addEventListener('submit', function () {
-  const name = document.getElementById('contactName').value.trim().replace(/\s+/g, ' ');
-  this.elements.namedItem('_subject').value = 'Melding Software – Website Contact – ' + name;
-});
 if (new URLSearchParams(location.search).get('sent') === '1') {
   document.getElementById('contactStatus').hidden = false;
 }
