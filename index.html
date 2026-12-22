@@ -15,6 +15,7 @@
 <link href="favicon.ico" rel="icon" type="image/x-icon"/>
 <!-- Link to the external JavaScript file with defer attribute -->
 <script defer="" src="javascript.js?v=20261125-search"></script>
+<script>if (location.hash === '#contact') location.replace('contact.html');</script>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress"></div>
@@ -33,7 +34,7 @@
 <a href="#downloads">Downloads</a>
 <a href="#about">About</a>
 <a href="#donate">Donate</a>
-<a href="#contact">Contact</a>
+<a href="contact.html">Contact</a>
 <a href="legal.html">Legal</a>
 
 </div>
@@ -45,7 +46,7 @@
 <a href="#downloads" onclick="toggleMenu()">Downloads</a>
 <a href="#about" onclick="toggleMenu()">About</a>
 <a href="#donate" onclick="toggleMenu()">Donate</a>
-<a href="#contact" onclick="toggleMenu()">Contact</a>
+<a href="contact.html" onclick="toggleMenu()">Contact</a>
 <a href="legal.html" onclick="toggleMenu()">Legal</a>
 
 </div>
@@ -424,8 +425,6 @@
 </table></div>
 </div>
 </section>
-<!-- Contact Section -->
-
 <!-- About Section -->
 <section class="about-section" id="about">
 <div class="fade-in">
@@ -468,20 +467,10 @@
 <img alt="Buy Me A Coffee QR" class="image-with-shadow" src="images/homepage/BMC_QR.png"/>
 </div>
 </section>
-<section class="contact-section" id="contact">
-<div class="fade-in">
-<p class="section-kicker">Get in touch</p>
-<h2>Contact</h2>
-</div>
-<div class="fade-in">
-<p>Contact Kevin King for inquiries</p>
-<p>Email: <a href="mailto:meldingsoftware@gmail.com">meldingsoftware@gmail.com</a></p>
-</div>
-</section>
 <!-- Copyright Notice at the bottom of the content -->
 <div class="copyright-notice site-footer">
 <p>© 2026 Melding Software. All rights reserved.</p>
-<p class="site-footer-links"><a href="legal.html">Legal</a><span aria-hidden="true">·</span><a href="https://github.com/MeldingSoftware" rel="noopener" target="_blank">GitHub</a></p>
+<p class="site-footer-links"><a href="contact.html">Contact</a><span aria-hidden="true">·</span><a href="legal.html">Legal</a><span aria-hidden="true">·</span><a href="https://github.com/MeldingSoftware" rel="noopener" target="_blank">GitHub</a></p>
 </div>
 </body>
 </html>
